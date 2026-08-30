@@ -10,7 +10,7 @@
   },
   "description": "Oura health and activity integration for SuperIsland.",
   "categories": ["health", "wellness"],
-  "permissions": [],
+  "permissions": ["network"],
   "capabilities": {
     "compact": true,
     "expanded": true,

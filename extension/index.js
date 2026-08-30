@@ -1,4 +1,63 @@
 "use strict";
+// ---------------------------------------------------------------------------
+// Network validation
+// ---------------------------------------------------------------------------
+
+var networkProbe = {
+  state: "idle",
+  status: null,
+  error: null
+};
+
+function runNetworkProbe() {
+  if (networkProbe.state === "loading") return;
+
+  networkProbe.state = "loading";
+  networkProbe.status = null;
+  networkProbe.error = null;
+
+  SuperIsland.http
+    .fetch("https://httpbin.org/json")
+    .then(function (response) {
+      if (!response) {
+        networkProbe.state = "error";
+        networkProbe.error = "No response received";
+        return;
+      }
+
+      networkProbe.status = response.status;
+
+      if (response.status !== 200) {
+        networkProbe.state = "error";
+        networkProbe.error = response.error
+          ? String(response.error)
+          : "HTTP " + response.status;
+        return;
+      }
+
+      if (!response.data) {
+        networkProbe.state = "error";
+        networkProbe.error = "Response contained no data";
+        return;
+      }
+
+      networkProbe.state = "success";
+
+      console.log(
+        "[Oura] Network probe succeeded with HTTP " +
+          response.status
+      );
+    })
+    .catch(function (error) {
+      networkProbe.state = "error";
+      networkProbe.error = String(error);
+
+      console.error(
+        "[Oura] Network probe failed: " +
+          networkProbe.error
+      );
+    });
+}
 
 var COLORS = {
   primary: "white",
@@ -123,6 +182,10 @@ function fullExpandedView() {
 }
 
 SuperIsland.registerModule({
+  onActivate: function () {
+    runNetworkProbe();
+  },
+
   compact: compactView,
 
   minimalCompact: {
