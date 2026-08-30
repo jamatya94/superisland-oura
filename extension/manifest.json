@@ -1,0 +1,25 @@
+{
+  "id": "com.jamatya94.superisland-oura",
+  "name": "Oura",
+  "version": "0.1.0",
+  "minAppVersion": "1.0.0",
+  "main": "index.js",
+  "author": {
+    "name": "Jenish Amatya",
+    "url": "https://github.com/jamatya94/superisland-oura"
+  },
+  "description": "Oura health and activity integration for SuperIsland.",
+  "categories": ["health", "wellness"],
+  "permissions": [],
+  "capabilities": {
+    "compact": true,
+    "expanded": true,
+    "fullExpanded": true,
+    "minimalCompact": true,
+    "backgroundRefresh": false,
+    "settings": false
+  },
+  "refreshInterval": 1.0,
+  "activationTriggers": ["manual"],
+  "defaultEnabled": false
+}
